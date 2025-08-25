@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Connexion</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body class="Login-content">
+    <h2>Connexion</h2>
+ <form class="formLogin" action="/login" method="post">
+    <label for="username">Nom d'utilisateur:</label>
+    <input type="text" id="username" name="username" required><br><br>
+
+    <label for="password">Mot de passe:</label>
+    <input type="password" id="password" name="password" required><br><br>
+<div>
+    <button class="btnlogin" type="submit">Se connecter</button>
+<button type="button" class="btnsignin" onclick="window.location.href='/signin'">
+   Sign in
+</button>
+</div>
+</form>
+
+
+    <p style="color:red;">
+        <!-- Affichage de l'erreur si mauvais login -->
+        <script>
+            if (window.location.href.includes("error=true")) {
+                document.write("Nom d'utilisateur ou mot de passe incorrect.");
+            }
+ function affichesigninpage(){
+    window.location.href = "signin.html";
+}
+
+        </script>
+    </p>
+</body>
+</html>

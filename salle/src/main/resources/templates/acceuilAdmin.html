@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="/style.css">
+    <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" /> 
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+</head>
+<body>
+    <div class="body-content">
+        <div class="formcontainer">
+            <h2>ajouter une salle</h2>
+
+            <form class="formAjoutdeSalle" id="formSalle">
+            
+                <label for="nomSalle">nom de la salle </label>
+                <input type="text" id="nomSalle" name="nomSalle" required>
+
+                <label for="">nombre de personne:</label>
+                <input type="number" id="nombre" placeholder="nombre de personne souhaiter" required>
+
+                <label for="ville">Ville ou willaya </label>
+                <select id="nomlieu" name="ville" style="width: 300px;" required>
+                    <option value="">-- Choisir un lieu --</option>
+                </select>
+
+                <label for="adresse">Adresse</label>
+                <select id="lieuSalle" name="adresse" required>
+                    <option value="">-- Choisir l'adresse du lieu --</option>
+                </select>
+
+                <label for="">nom de gerant :</label>
+                <select id="GerantSalle" name="GerantSalle" required>
+                    <option value="">-- Choisir le gerant --</option>
+                </select>
+
+                <label for="">type de salle</label>
+                <select id="typeSalle" required>
+                    <option value="formation">Conférence</option>
+                    <option value="conference">Formation</option>
+                    <option value="evenmentiel">féte</option>
+                </select>
+
+                <label for="">disponibility</label>
+                <select name="" id="disponibility" required>
+                    <option value="true">true</option>
+                    <option value="false">false</option>
+                </select>
+
+                <button type="submit" class="btnlogin">Ajouter</button>
+            </form>
+        </div>
+
+        <!-- POPUP AJOUT GÉRANT -->
+        <div id="popupContainer" class="popup-overlay" style="display:none;">
+            <div class="popup-content">
+                <span class="close-btn" onclick="closePopup()">&times;</span>
+                <form id="popupAjoutGerant">  
+                    <label for="">nom de gerant</label>
+                    <input type="text" id="nomgerant" required>
+                    <label for="">numero de gerant</label>
+                    <input type="number" id="numtelephone" required>
+                    <button type="submit" class="btnlogin">ajouter</button>
+                </form>
+            </div>
+        </div>
+
+        <button type="button" class="btnajout" onclick="popup()"> ajouter gerant </button>
+    </div>
+
+<script>
+$(document).ready(function () {
+    // --- Charger les lieux ---
+    function chargerLieux() {
+        $.ajax({
+            url: "http://localhost:8080/lieux",
+            method: "GET",
+            success: function (lieux) {
+                const $villeSelect = $("#nomlieu");
+                const $adresseSelect = $("#lieuSalle");
+
+                const toutesLesVilles = [...new Set(lieux.map(l => l.name))];
+                const toutesLesAdresses = lieux;
+
+                function remplirVilles(villes) {
+                    $villeSelect.empty().append('<option value="">-- Choisir une ville --</option>');
+                    $.each(villes, function (_, v) {
+                        $villeSelect.append($("<option>", { value: v, text: v }));
+                    });
+                }
+
+                function remplirAdresses(adresses, afficherVille = false) {
+                    $adresseSelect.empty().append('<option value="">-- Choisir une adresse --</option>');
+                    $.each(adresses, function (_, l) {
+                        const texte = afficherVille ? `${l.adresse} (${l.name})` : l.adresse;
+                        $adresseSelect.append($("<option>", { value: l.id, text: texte }));
+                    });
+                }
+
+                // Initialisation
+                remplirVilles(toutesLesVilles);
+                remplirAdresses(toutesLesAdresses, true);
+
+                $villeSelect.on("change", function () {
+                    const villeChoisie = $(this).val();
+                    if (villeChoisie === "") {
+                        remplirAdresses(toutesLesAdresses, true);
+                    } else {
+                        const adressesFiltrees = lieux.filter(l => l.name === villeChoisie);
+                        remplirAdresses(adressesFiltrees);
+                    }
+                });
+
+                $adresseSelect.on("change", function () {
+                    const idChoisi = $(this).val();
+                    if (idChoisi === "") {
+                        remplirVilles(toutesLesVilles);
+                    } else {
+                        const lieu = lieux.find(l => l.id == idChoisi);
+                        if (lieu) {
+                            $villeSelect.val(lieu.name).trigger("change.select2");
+                        }
+                    }
+                });
+
+                $villeSelect.select2({ placeholder: "Choisir une ville", allowClear: true ,tags:true});
+                $adresseSelect.select2({ placeholder: "Choisir une adresse", allowClear: true,tags:true });
+                $("#typeSalle").select2({ placeholder: "Choisir un type", allowClear: true });
+                $("#disponibility").select2();
+            },
+            error: function (xhr, status, error) {
+                console.error("Erreur lors du chargement des lieux:", error);
+            }
+        });
+    }
+
+    // --- Charger les gérants ---
+    function chargerGerants() {
+        $.ajax({
+            url: "http://localhost:8080/Gerants",
+            method: "GET",
+            success: function (gerants) {
+                const $gerantSelect = $("#GerantSalle");
+                $gerantSelect.empty().append('<option value="">-- Choisir un gérant --</option>');
+
+                $.each(gerants, function (_, g) {
+                      $gerantSelect.append(
+                    $("<option>", { value: g.id, text: g.nom }) // ✅ id en value, nom en texte
+                );
+                });
+
+                $gerantSelect.select2({ placeholder: "Choisir un gérant", allowClear: true });
+            },
+            error: function (xhr, status, error) {
+                console.error("Erreur lors du chargement des gérants:", error);
+            }
+        });
+    }
+
+    // --- Initialisation au démarrage ---
+    chargerLieux();
+    chargerGerants();
+
+    // --- Soumission formulaire salle ---
+    $("#formSalle").on("submit", function (e) {
+        e.preventDefault();
+
+        const salle = {
+            nom: $("#nomSalle").val().trim(),
+            capacity: $("#nombre").val(),
+            type: $("#typeSalle").val(),
+            availabe: $("#disponibility").val() === "true",
+            lieu: {
+                name: $("#nomlieu").val().trim(),
+                adresse: $("#lieuSalle").val().trim()
+            },
+           gerant: {id: $("#GerantSalle").val()  },
+            // <-- récupère le NOM du gérant choisi
+          user: {id: $("#userId").val()   }
+        // 🔹 input caché ou récupéré depuis session/localStorage
+        };
+
+        console.log("Données à envoyer:", salle);
+
+        $.ajax({
+            url: "http://localhost:8080/AjoutduneSalle",
+            method: "POST",
+            contentType: "application/json",
+            data: JSON.stringify(salle),
+            success: function () {
+                 alert("Salle ajoutée avec succès ✅");
+        $("#formSalle")[0].reset(); // ✅ reset du formulaire
+        $("#nomlieu, #lieuSalle, #GerantSalle, #typeSalle, #disponibility").val(null).trigger("change"); 
+    },
+            error: function (xhr, status, error) {
+                console.error("Erreur:", error);
+                alert("Erreur lors de l'ajout ❌ : " + error);
+            }
+        });
+    });
+
+    // --- Soumission popup ajout gérant ---
+    $("#popupAjoutGerant").on("submit", function (e) {
+        e.preventDefault();
+
+        const gerant = {
+            nom: $("#nomgerant").val().trim(),
+            telephone: $("#numtelephone").val().trim()
+        };
+
+        console.log("Données à envoyer:", gerant);
+
+        $.ajax({
+            url: "http://localhost:8080/popupAjoutgerant",
+            method: "POST",
+            contentType: "application/json",
+            data: JSON.stringify(gerant),
+            success: function () {
+                alert("Gérant ajouté avec succès ✅");
+                closePopup();
+                chargerGerants(); // <-- recharge la liste après ajout
+            },
+            error: function (xhr, status, error) {
+                console.error("Erreur:", error);
+                alert("Erreur lors de l'ajout ❌ : " + error);
+            }
+        });
+    });
+});
+
+// Fonctions popup
+function popup() {
+    $("#popupContainer").css("display", "flex");
+}
+
+function closePopup() {
+    $("#popupContainer").hide();
+}
+</script>
+</body>
+</html>
