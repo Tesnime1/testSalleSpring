@@ -8,5 +8,7 @@ import com.salle.salle.model.Salle;
 
 public interface SalleRepository extends JpaRepository<Salle,Long>{
       List<Salle> findByAvailabeTrue(); 
-    
+      
+            List<Salle> findByLieuId(Long lieuId);
+
 }

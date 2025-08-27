@@ -45,7 +45,7 @@ public UserDetailsService userDetailsService() {
         http
             .csrf(csrf -> csrf.disable())
             .authorizeHttpRequests(auth -> auth
-                .requestMatchers("/loginpage", "/style.css", "/js/**","/signIn","/register","/signin","/popupAjoutGerant").permitAll()
+                .requestMatchers("/loginpage", "/style.css", "/js/**","/signIn","/register","/signin","/popupAjoutGerant","/salles/*/reservations","/reservations","/lieux/*/salles").permitAll()
                 .requestMatchers("/home").hasRole("ADMIN")
                 .requestMatchers("/AjoutduneSalle").hasRole("ADMIN")
                 .requestMatchers("/acceuil/**").hasRole("CLIENT")

@@ -1,5 +1,8 @@
 package com.salle.salle.model;
 
+import java.time.LocalDateTime;
+import java.util.List;
+
 import jakarta.persistence.*;
 
 @Entity
@@ -11,7 +14,7 @@ public class Salle {
 
     @Column(name="nom",nullable = false)
     private String nom;
-
+   
     @Enumerated(EnumType.STRING)
     public SalleType type;
     public enum SalleType{
@@ -20,18 +23,7 @@ public class Salle {
         formation,
      }
      
-    @ManyToOne
-    @JoinColumn(name = "User_id")
-    private User_Salle user;
     
-     public User_Salle getUser() {
-        return user;
-    }
-
-    public void setUser(User_Salle user) {
-        this.user= user;
-    }
-
     @ManyToOne  // permet de créer un lieu automatiquement
     @JoinColumn(name = "lieu_id")
     private Lieu_salle lieu;
@@ -40,11 +32,17 @@ public class Salle {
     @JoinColumn(name = "gerant_id")
     private Gerant_salle gerant ;
 
+    
+    @OneToMany(mappedBy ="salle")
+    private List<Reservation> reservations;
+
+     
     private boolean availabe = true;
+
     @Column(name="capacity",nullable = false)
     private int capacity;
     //getters and setters
-        public String getNom() {
+    public String getNom() {
         return nom;
     }
     public void setNom(String nom) {

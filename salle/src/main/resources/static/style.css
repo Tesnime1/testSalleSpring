@@ -37,7 +37,11 @@ h2 {
     margin-bottom: 20px;
 }
 
+p{
+color: rgb(82, 80, 80);
+font-size: small;
 
+}
 
 label {
     display: block;

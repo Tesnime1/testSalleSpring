@@ -10,4 +10,5 @@ import com.salle.salle.model.Lieu_salle;
 public interface Lieu_salleRepository extends JpaRepository<Lieu_salle,Long>{
       List<Lieu_salle> findAll();
       Optional<Lieu_salle> findByNameAndAdresse(String name, String adresse);
+     
 }

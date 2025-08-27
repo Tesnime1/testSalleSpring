@@ -3,116 +3,179 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Reservation</title>
     <link rel="stylesheet" href="/style.css">
-    <link rel="stylesheet" href="../static/index.js">
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+      <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+     <!-- JS de flatpickr -->
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
     <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
-<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
-
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
 </head>
 <body class="Login-content">
 
-<form class="formReservation">
-<label for="">Lieu de l'evenment</label>
-<select id="lieuSalle" style="width: 300px;"></select>
+<form class="formReservation" id="reservationForm">
+    <label>Lieu de l'événement</label>
+    <select id="lieuSelect" style="width: 300px;">  
+      <option value="">-- Choisir un lieu --</option>
+    </select>
+     <label>Type de salle</label>
+    <select id="typeSalle" style="width: 300px;">
+      <option value="formation">Conférence</option>
+      <option value="conference">Formation</option>
+      <option value="evenmentiel">Fête</option>
+    </select>
 
- <label for="">nombre de personne:</label>
- <input type="number"placeholder="nombre de personne souhaiter">
+    <label>Nombre de personnes :</label>
+    <input type="number" id="nbPersonnes" placeholder="nombre de personnes souhaité">
 
-  <label for="">date de reservation:</label>
- <input type="date" placeholder="date de réservation" required>
-
-<label for="">type de salle</label>
- <select id="typeSalle" style="width: 300px;">
-  <option value="">conference</option>
-  <option value="">formation</option>
-  <option value="">fete</option>
- </select>
-
- <label for="">nom de salle</label>
- <select id="nomSalle" style="width: 300px;"></select>
- <button type="submit" class="btnlogin" >reserver</button>
+  <label>Salles disponibles</label>
+  <select id="salleSelect" class="form-control">
+        <option value="">-- Choisir une salle --</option>
+    </select>
+     <div>
+    <label>Date de réservation :</label>
+     <p>les dates en gris sont deja réservées!</p>
+    <input type="date" id="calendar">
+    </div>
+    <button type="submit" class="btnlogin">Réserver</button>
 </form>
-<script>
 
+<script>
  $(document).ready(function () {
-    // --- Charger les salles ---
-    function chargerSalles() {
+    //   1️⃣ Charger les lieux
+    $.get("http://localhost:8080/lieux", function (lieux) {
+        lieux.forEach(lieu => {
+            $("#lieuSelect").append(
+                `<option value="${lieu.id}">${lieu.name} (${lieu.adresse})</option>`
+            );
+        });
+    });
+
+
+$("#lieuSelect").change(function () {
+    const lieuId = $(this).val();
+
+
+    if (lieuId) {
         $.ajax({
-            url: "http://localhost:8080/salles",
+            url: "http://localhost:8080/lieux/" + lieuId + "/salles",
             method: "GET",
             success: function (salles) {
-                const $salleSelect = $("#nomSalle");
-
-                // Vider le select et ajouter une option par défaut
+                const $salleSelect = $("#salleSelect");
                 $salleSelect.empty().append('<option value="">-- Choisir une salle --</option>');
-
-                // Remplir avec les salles reçues du backend
-                $.each(salles, function (_, salle) {
-                    $salleSelect.append(
-                        $("<option>", { 
-                            value: salle.id,      // l’id de la salle
-                            text: salle.nom       // le nom de la salle (assure-toi que ton objet JSON a bien "nom")
-                        })
-                    );
+                salles.forEach(salle => {
+                    $salleSelect.append('<option value="' + salle.id + '">' + salle.nom + '</option>');
                 });
-                                $salleSelect.select2({ placeholder: "Choisir une ville", allowClear: true });
-
-            },
-            error: function () {
-                alert("Erreur lors du chargement des salles ");
             }
         });
     }
-
-    // Charger les salles au démarrage
-    chargerSalles();
+});
+// Initialisation une seule fois au chargement
+let calendar = flatpickr("#calendar", {
+    dateFormat: "Y-m-d",
+    disable: [],
+     minDate: "today"         // interdit toutes les dates avant aujourd'hui
 });
 
-  // // Charger les lieux
-  // fetch("http://localhost:8080/lieux")
-  //   .then(res => res.json())
-  //   .then(data => {
-  //     let select = document.getElementById("lieuSalle");
-  //     data.forEach(lieu => {
-  //       let option = document.createElement("option");
-  //       option.value = lieu.id;
-  //       option.textContent = lieu.nom;
-  //       select.appendChild(option);
-  //     });
-  //   });
+$("#salleSelect").change(function () {
+    const salleId = $(this).val();
 
-  // // Charger les salles disponibles
-  // fetch("http://localhost:8080/salles")
-  //   .then(res => res.json())
-  //   .then(data => {
-  //     let select = document.getElementById("typeSalle");
-  //     data.forEach(salle => {
-  //       let option = document.createElement("option");
-  //       option.value = salle.id;
-  //       option.textContent = salle.type;
-  //       select.appendChild(option);
-  //     });
-  //   });
+    if (salleId) {
+        $.ajax({
+            url: "http://localhost:8080/salles/" + salleId + "/reservations",
+            method: "GET",
+            success: function (reservations) {
+                let reservedDates = reservations.map(r => r.dateReservation);
 
-  // Soumettre la réservation
-  document.getElementById("formReservation").addEventListener("submit", function(e) {
+                // 🔹 Met à jour la liste des dates désactivées
+                calendar.set("disable", reservedDates);
+            }
+        });
+    } else {
+        // 🔹 Si aucune salle sélectionnée → on réinitialise
+        calendar.set("disable", []);
+    }
+});
+
+
+$("#reservationForm").submit(function (e) {
     e.preventDefault();
-    let salleId = document.getElementById("typeSalle").value;
-    let userId = document.getElementById("userId").value;
 
-    fetch(`http://localhost:8080/api/reserver?salleId=${salleId}&userId=${userId}`, {
-      method: "POST"
-    })
-    .then(res => res.json())
-    .then(data => {
-      alert("Salle réservée avec succès !");
-      console.log(data);
+    const reservation = {
+        dateReservation: $("#calendar").val(),
+        salle: { id: $("#salleSelect").val() },
+       
+    };
+
+    $.ajax({
+        url: "http://localhost:8080/reservations",
+        method: "POST",
+        contentType: "application/json",
+        data: JSON.stringify(reservation),
+        success: function (res) {
+            alert("Réservation créée avec succès !");
+                 $("#reservationForm")[0].reset();
+        },
+        error: function () {
+            alert("Erreur lors de la réservation !");
+        }
     });
-  });
+});
+ })
+
+
+
+
+
+
+// $(document).ready(function () {
+//   
+
+//     // 2️⃣ Quand je choisis un lieu → charger ses salles disponibles
+//     $("#lieuSelect").on("change", function () {
+//         const lieuId = $(this).val();
+//         $("#salleSelect").empty().append('<option value="">-- Choisir une salle disponible --</option>');
+
+//         if (lieuId) {
+//             $.get(`http://localhost:8080/${lieuId}/salles`, function (salles) {
+//                 salles.forEach(salle => {
+//                     $("#salleSelect").append(
+//                         `<option value="${salle.id}">${salle.nom}</option>`
+//                     );
+//                 });
+//             });
+//         }
+//     });
+
+//     // 3️⃣ Réserver une salle
+// $("#reservationForm").on("submit", function (e) {
+//     e.preventDefault();
+//     const salleId = $("#salleSelect").val();
+//     const selectedDate = $("#calendar").val(); // la date choisie par l'utilisateur
+
+//     if (!salleId) {
+//         alert("Veuillez sélectionner une salle !");
+//         return;
+//     }
+
+//     $.post(`http://localhost:8080/salles/${salleId}/reserver`, function (salle) {
+//         // salle.dateReservation doit être renvoyée par le backend au format 'yyyy-MM-dd'
+//         if (salle.dateReservation === selectedDate) {
+//             // retire uniquement si la date correspond
+//             $("#salleSelect option[value='" + salle.id + "']").remove();
+//         }
+
+//         alert("Salle réservée avec succès !");
+//          $("#reservationForm")[0].reset(); 
+//     }).fail(function () {
+//         alert("Erreur lors de la réservation !");
+//     });
+// });
+
+// })
 </script>
-
-
 </body>
 </html>

@@ -20,8 +20,8 @@ public class User_Salle {
    @Enumerated(EnumType.STRING)   // très important !
     private Role role;
 
- @OneToMany(mappedBy="user",cascade=CascadeType.ALL)
-    private List<Salle> salles;
+ @OneToMany(mappedBy="user_Salle",cascade=CascadeType.ALL)
+    private List<Reservation> reservations;
 
    public enum Role{
     ADMIN,
