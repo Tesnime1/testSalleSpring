@@ -1,15 +1,13 @@
 package com.salle.salle.controller;
+
 import java.security.Principal;
-import java.time.LocalDate;
-import java.time.LocalDateTime;
-import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 
+import com.salle.salle.DTO.ReservationDTO;
 import com.salle.salle.model.Gerant_salle;
 import com.salle.salle.model.Lieu_salle;
 import com.salle.salle.model.Reservation;
@@ -23,9 +21,6 @@ import com.salle.salle.service.Lieu_salleService;
 import com.salle.salle.service.ReservationService;
 import com.salle.salle.service.SalleService;
 import com.salle.salle.service.UserSalleService;
-
-import jakarta.servlet.http.HttpServletRequest;
-
 import org.springframework.web.bind.annotation.*;
 
 
@@ -33,8 +28,6 @@ import org.springframework.web.bind.annotation.*;
 public class ARController {
 
     private  UserSalleService userSalleService;
-
-    @Autowired
     private Lieu_salleService lieu_salleService;
       
     @Autowired
@@ -81,7 +74,7 @@ public class ARController {
     Lieu_salle lieu = salle.getLieu();
     if (lieu != null) {
         Optional<Lieu_salle> existingLieu =
-                lieu_salleService.findByNameAndAdresse(lieu.getName(), lieu.getAdresse());
+                lieu_salleService.findByNameAndAdresse( lieu.getName(),lieu.getAdresse());
 
         if (existingLieu.isPresent()) {
             salle.setLieu(existingLieu.get()); // réutiliser le lieu existant
@@ -124,6 +117,10 @@ public class ARController {
         return gerantService.getAllGerant();
     }
 
+    @GetMapping("/fixed")
+    public List<ReservationDTO> getFixedReservations() {
+        return reservationService.getReservationsBetweenDates();
+    }
 
 // 1️⃣ Récupérer les salles d’un lieu + type + capacité
     @GetMapping("/lieux/{lieuId}/salles")
@@ -169,14 +166,11 @@ public ResponseEntity<?> createReservation(@RequestBody Reservation reservation,
                 .body("Erreur lors de la réservation : " + e.getMessage());
     }
 }
-
-
  
 //     @GetMapping("/{lieuId}/salles")
 //     public List<Salle> getSallesDisponibles(@PathVariable Long lieuId) {
 //         return salleService.getSallesDisponibles(lieuId);
 //     }
-
 //    @PostMapping("/salles/{salleId}/reserver")
 // public ResponseEntity<Salle> reserverSalle(
 //         @PathVariable Long salleId,
@@ -184,20 +178,15 @@ public ResponseEntity<?> createReservation(@RequestBody Reservation reservation,
 //    System.out.println("=== DEBUG RESERVATION ===");
 //     System.out.println("SalleId: " + salleId);
 //     System.out.println("Principal: " + (principal != null ? principal.getName() : "null"));
-//     System.out.println("Request headers: " + Collections.list(request.getHeaderNames()));
-    
+//     System.out.println("Request headers: " + Collections.list(request.getHeaderNames())); 
 //     // 🔹 Récupérer l'utilisateur connecté
 //     String username = principal.getName();
 //     User_Salle user = userSalleService.findByUsername(username)
 //             .orElseThrow(() -> new RuntimeException("Utilisateur non trouvé"));
-
 //     // 🔹 Réserver la salle via le service
 //     Salle salle = lieu_salleService.reserverSalle(salleId, user);
-
 //     return ResponseEntity.ok(salle);
- 
 //     // ... reste du code
-
 // }
 
 

@@ -5,17 +5,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
     <link rel="stylesheet" href="/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" /> 
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
 </head>
-<body>
+<body class="bodyAcceuilAdmin">
     <div class="body-content">
-        <div class="formcontainer">
-            <h2>ajouter une salle</h2>
-
+        <div class="formContainer">
+            <h3>Ajouter une salle</h3>           
             <form class="formAjoutdeSalle" id="formSalle">
-            
+
                 <label for="nomSalle">nom de la salle </label>
                 <input type="text" id="nomSalle" name="nomSalle" required>
 
@@ -66,9 +66,9 @@
                     <button type="submit" class="btnlogin">ajouter</button>
                 </form>
             </div>
-        </div>
-
+        </div>            
         <button type="button" class="btnajout" onclick="popup()"> ajouter gerant </button>
+      
     </div>
 
 <script>
@@ -88,7 +88,7 @@ $(document).ready(function () {
                 function remplirVilles(villes) {
                     $villeSelect.empty().append('<option value="">-- Choisir une ville --</option>');
                     $.each(villes, function (_, v) {
-                        $villeSelect.append($("<option>", { value: v, text: v }));
+                        $villeSelect.append($("<option>", { value: v, text: v}));
                     });
                 }
 
@@ -174,8 +174,8 @@ $(document).ready(function () {
             type: $("#typeSalle").val(),
             availabe: $("#disponibility").val() === "true",
             lieu: {
-                name: $("#nomlieu").val().trim(),
-                adresse: $("#lieuSalle").val().trim()
+                name: $("#nomlieu").val(),
+                adresse: $("#lieuSalle").val()
             },
            gerant: {id: $("#GerantSalle").val()  },
             // <-- récupère le NOM du gérant choisi

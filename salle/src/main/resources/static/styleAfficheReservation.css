@@ -1,0 +1,146 @@
+   *{
+     font-family: 'Poppins', sans-serif;
+     margin: 0;
+     padding: 0;
+  }.container1{
+        display: flex;
+        flex-direction: column;   
+        justify-content: center
+     
+    }
+    .container1 {
+    --bs-gutter-x: 0 !important;
+    --bs-gutter-y: 0 !important;
+    max-width: 100vw !important;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+body {
+    width: 100vw;
+    height: 100vh;
+    font-family: Arial, sans-serif;
+    background: #f4f4f4;
+   overflow-x: hidden;
+}
+#myChart {
+  width: 600px !important;   /* largeur fixe */
+  height: 300px !important;  /* hauteur fixe */
+}
+.section1 {
+    width: 95%;              /* pleine largeur */
+    max-width: 100%;
+    padding: 1rem;            /* petit espace intérieur */
+    margin: 20px;          /* centré si max-width */
+    display: flex;            /* alignement horizontal */
+    flex-direction: row;   /* éléments en colonne */
+    align-items: flex-start;
+    gap: 1rem;                /* espace entre éléments */
+    background: #ffff;      /* léger fond gris clair */
+    border-radius: 2px; 
+    box-shadow: 0 0 5px #80808038 !important;      /* coins arrondis */
+}
+.section1 canvas {
+    max-width: 600px;
+    width: 100%;
+}
+
+button {
+  margin-left:20px!important ;
+    background-color: #f1f1f154;
+    color: rgb(0, 0, 0); 
+    border: none;
+
+}
+p{
+
+  margin:0 !important;
+}
+.navbar {
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    display: flex;
+    border-right:2px solid #b9b9b9;
+    flex-direction: column;
+    justify-content: flex-start;
+}
+h1{
+    margin: 2px;
+    padding: 10px;
+}
+h5{
+margin: 0 !important;
+
+}
+#myModal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.4);
+    z-index: 9999;
+    display: none;
+    justify-content: center;
+    align-items: center;
+}
+
+#myModal .modal-content {
+    background: white;
+    border-radius: 8px;  
+    max-height: 90vh;
+    overflow-y: auto;
+}
+.dataTables_filter input:focus {
+    outline: none !important;
+    box-shadow: 0 0 5px gray !important;
+    border: 1px solid gray !important;
+}
+#reservationTable {
+  font-family: 'Poppins', sans-serif;
+  font-size: 14px;
+  border-collapse: collapse;
+  width: 100%;
+}
+ .divnav{
+    display: flex;
+    flex-direction: row;
+    justify-content:flex-end;
+    margin-right: 5vw;
+    border-bottom:  1px solid #66666654 !important;
+    margin-left: 5vw;
+    padding-bottom: 20px;
+    padding-top: 20px;
+    gap: 2vw;
+    justify-content: space-between;
+    
+}
+
+
+#reservationTable th {
+  background-color: #ffffff;  /* vert Bootstrap */
+  color: rgb(0, 0, 0);
+  text-align: center;
+  padding: 8px;
+   border: 1px solid #8080801c !important;
+
+}
+
+#reservationTable td {
+  padding: 6px 10px;
+  text-align: center;
+}
+
+#reservationTable tr:nth-child(even) {
+  background-color: #f9f9f9; /* alternance de lignes */
+}
+
+#reservationTable tr:hover {
+  background-color: #f1f1f1; /* effet survol */
+}
+input[type="month"]{
+  width:20vw;
+  padding: 5px;
+  color: #b9b9b9;
+  box-shadow: 0 0 2px rgba(0,0,0,0.1) !important;
+  border-radius: 4px;
+ border:  1px solid rgba(83, 83, 83, 0.411) !important;
+}

@@ -1,42 +1,88 @@
-.body-content {
-    font-family: Arial, sans-serif;
-    background-color: #ffffff;
-    display: flex;
-    flex-direction: row;
-    justify-content: center;
-    align-items: center;
-    height: 100vh;
-    gap: 2vw;
-    padding: 0;
-    margin: 0;
-}
-.Login-content{
-    font-family: Arial, sans-serif;
-    background-color: #ffffff;
+  *{
+     font-family: 'Poppins', sans-serif;
+  }
+  .loginBody{
+   background-color: #ffffff;
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    height: 100vh;
+    height: 100vh;   
+    padding: 0;
+    margin: 0;
+    background-image: url("salleReunion.png"); /* ton image */
+    background-size: cover;     /* l’image couvre toute la page */
+    background-position: center; /* centrée */
+    background-repeat: no-repeat; /* pas de répétition */
+    color: white; /* couleur du texte (si besoin) */
+    font-family: 'Poppins', sans-serif; 
+
+  }
+  .bodyAcceuilAdmin{
+        display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+  }
+  .body-content {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    width:40%;
     gap: 2vw;
     padding: 0;
     margin: 0;
+ 
+
+}
+.reservation-content{
+    display:flex;
+    top: 0;
+    left: 0;
+    height: 100%;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+.Login-content{
+    display:flex;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.7);
+    z-index: 9999;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    
 }
 
 .login-container {
     background-color: white;
     padding: 40px;
     border-radius: 8px;
-    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.733);
     width: 350px;
 }
-
-h2 {
-    padding-top: 20px;
-    text-align: center;
-    margin-bottom: 20px;
+.formLogin,.formsignin{
+    background-color: rgb(248 248 248 / 42%);
 }
 
+h3{
+padding: 0;
+margin: 10px;
+text-align: center;
+
+}
+img{
+background-image: url("ton-image.jpg");
+background-size: cover;       /* L’image couvre tout le conteneur */
+background-position: center;  /* Centrer l’image */
+background-repeat: no-repeat; /* Empêcher la répétition */
+
+}
 p{
 color: rgb(82, 80, 80);
 font-size: small;
@@ -49,7 +95,7 @@ label {
 }
 
 select,input {
-    width: 70%;
+    width: 85%;
     padding: 10px;
     margin-top: 5px;
   box-shadow: 0 0 10px rgba(0,0,0,0.1) !important;
@@ -81,6 +127,7 @@ select,input {
     padding: 2%;
     border-radius: 5px;
    width: 100%;
+
 
 
 }
@@ -134,7 +181,14 @@ button:hover {
     background-color: #003d7a;
 }
 .formLogin{ 
- padding: 5%;
+ padding: 5vw;
+ box-shadow: 0 0 5px gray !important;
+    border:  1px solid rgba(0, 0, 0, 0.1) !important;
+ border-radius: 5px;
+
+}
+.formsignin{ 
+ padding: 3vw;
  box-shadow: 0 0 5px gray !important;
     border:  1px solid rgba(0, 0, 0, 0.1) !important;
  border-radius: 5px;
@@ -166,4 +220,24 @@ button:hover {
   top: 10px; right: 15px;
   font-size: 20px;
   cursor: pointer;
+}
+.btnAffichage{
+  
+   /* margin: 10px; */
+
+    background-color: #0054a6;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer; 
+    
+}
+.miniNav{
+  
+    display: flex;
+    flex-direction: column;
+}
+.body-content{
+ box-shadow: 0 0 5px gray !important;
+    border:  1px solid rgba(0, 0, 0, 0.1) !important;
 }

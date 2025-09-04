@@ -5,7 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Reservation</title>
     <link rel="stylesheet" href="/style.css">
-      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
       <!-- jQuery -->
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
      <!-- JS de flatpickr -->
@@ -14,9 +15,10 @@
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
 </head>
-<body class="Login-content">
-
+<body class="reservation-content">
+    <h3>Reserver votre Salle</h3>
 <form class="formReservation" id="reservationForm">
+    
     <label>Lieu de l'événement</label>
     <select id="lieuSelect" style="width: 300px;">  
       <option value="">-- Choisir un lieu --</option>
@@ -38,7 +40,8 @@
      <div>
     <label>Date de réservation :</label>
      <p>les dates en gris sont deja réservées!</p>
-    <input type="date" id="calendar">
+     <!-- disabled -->
+    <input type="date" id="calendar" >
     </div>
     <button type="submit" class="btnlogin">Réserver</button>
 </form>
@@ -125,8 +128,6 @@ $("#reservationForm").submit(function (e) {
     });
 });
  })
-
-
 
 
 

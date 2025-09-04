@@ -1,26 +1,17 @@
 package com.salle.salle.service;
 
-import java.time.LocalDate;
-import java.time.LocalDateTime;
 import java.util.Arrays;
 import java.util.List;
-
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
-
-import com.salle.salle.model.Lieu_salle;
 import com.salle.salle.model.Reservation;
 import com.salle.salle.model.Salle;
-import com.salle.salle.model.User_Salle;
 import com.salle.salle.model.Salle.SalleType;
 import com.salle.salle.repository.ReservationRepository;
 import com.salle.salle.repository.SalleRepository;
-import com.salle.salle.repository.UserSalleRepository;
 
 @Service
 public class SalleService {
-private  UserSalleRepository userSalleRepository;
+
 private final SalleRepository salleRepository;
 private ReservationRepository reservationRepo;
 public SalleService(SalleRepository salleRepository,ReservationRepository reservationRepo ){

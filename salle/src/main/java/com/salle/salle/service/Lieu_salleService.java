@@ -1,14 +1,12 @@
 package com.salle.salle.service;
 
-import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
 
 import org.springframework.stereotype.Service;
 
 import com.salle.salle.model.Lieu_salle;
-import com.salle.salle.model.Salle;
-import com.salle.salle.model.User_Salle;
+
 import com.salle.salle.repository.Lieu_salleRepository;
 import com.salle.salle.repository.SalleRepository;
 import com.salle.salle.repository.UserSalleRepository;
@@ -16,8 +14,8 @@ import com.salle.salle.repository.UserSalleRepository;
 @Service
 public class Lieu_salleService {
 private final Lieu_salleRepository lieu_salleRepository; 
-   private final SalleRepository salleRepository;
-    private final UserSalleRepository userRepository;
+private final SalleRepository salleRepository;
+private final UserSalleRepository userRepository;
 
  public Lieu_salleService(Lieu_salleRepository lieu_salleRepository,
                        SalleRepository salleRepository,
@@ -34,8 +32,11 @@ public Lieu_salle createlieu(Lieu_salle lieu) {
         return lieu_salleRepository.findAll();
     }
     
-        public Optional<Lieu_salle> findByNameAndAdresse(String name, String adresse) {
-        return lieu_salleRepository.findByNameAndAdresse(name, adresse);
+        public Optional<Lieu_salle> findByNameAndAdresse( String name,String adresse) {
+        return lieu_salleRepository.findByNameAndAdresse( name,adresse);
+    }
+        public Optional<Lieu_salle> findById(Long id) {
+        return lieu_salleRepository.findById(id);
     }
  
 

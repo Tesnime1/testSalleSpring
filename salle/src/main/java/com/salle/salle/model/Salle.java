@@ -1,6 +1,5 @@
 package com.salle.salle.model;
 
-import java.time.LocalDateTime;
 import java.util.List;
 
 import jakarta.persistence.*;
@@ -36,7 +35,6 @@ public class Salle {
     @OneToMany(mappedBy ="salle")
     private List<Reservation> reservations;
 
-     
     private boolean availabe = true;
 
     @Column(name="capacity",nullable = false)

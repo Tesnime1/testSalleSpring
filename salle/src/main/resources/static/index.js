@@ -1,68 +1,148 @@
-// $(document).ready(function() {
-//     $('#typeSalle').select2({
-//       placeholder: "Choisissez un type de salle",
-//       ajax: {
-//         url: 'http://localhost:8080/api/salles/types',
-//         processResults: function (data) {
-//           return {
-//             results: data.map(type => ({ id: type, text: type }))
-//           };
-//         }
-//       }
-//     });
-//   });
+$(document).ready(function () {
+    let myChart; // variable globale pour le chart
+    let allData = []; // stocker toutes les données reçues
+    let dataTable; // DataTable global
+
+    // === Fonction pour appliquer le filtre (dates) ===
+    function getFilteredData() {
+        const startMonth = document.getElementById("startMonth").value;
+        const endMonth = document.getElementById("endMonth").value;
+
+        let filteredData = allData;
+        if (startMonth && endMonth) {
+            const start = new Date(startMonth + "-01");
+            const end = new Date(endMonth + "-01");
+            end.setMonth(end.getMonth() + 1); // inclure tout le mois de fin
+
+            filteredData = allData.filter(r => {
+                const d = new Date(r.dateReservation);
+                return d >= start && d < end;
+            });
+        }
+        return filteredData;
+    }
+
+    // === Fonction pour construire la chart ===
+    function buildChart(filteredData) {
+        const reservationsParSalle = {};
+        filteredData.forEach(r => {
+            if (!reservationsParSalle[r.salle]) {
+                reservationsParSalle[r.salle] = 0;
+            }
+            reservationsParSalle[r.salle]++;
+        });
+
+        const labels = Object.keys(reservationsParSalle);
+        const values = Object.values(reservationsParSalle);
+
+        if (myChart) {
+            myChart.destroy();
+        }
+
+        const ctx = document.getElementById('myChart').getContext('2d');
+        myChart = new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: labels,
+                datasets: [{
+                    label: 'Nombre de réservations',
+                    data: values,
+                    backgroundColor: '#198754',
+                    borderColor: 'rgba(75, 192, 192, 1)',
+                    borderWidth: 0.2,
+                    barPercentage: 0.9,
+                    categoryPercentage: 0.4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: true,
+                plugins: {
+                    legend: { display: false },
+                    title: {
+                        display: true,
+                        text: 'Nombre de réservations par salle',
+                        font: { size: 18, weight: 'normal' },
+                        color: '#333',
+                        padding: { top: 10, bottom: 20 }
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: { stepSize: 1 },
+                        suggestedMax: Math.max(...values, 0) + 2
+                    },
+                    x: { barPercentage: 0.9, categoryPercentage: 0.4 }
+                }
+            }
+        });
+    }
+
+    // === Fonction pour mettre à jour le tableau ===
+    function buildTable(filteredData) {
+        // Vider et remplir le tableau avec DataTables
+        dataTable.clear();
+        dataTable.rows.add(filteredData.map((r,index) => [
+            index + 1,
+            r.username,
+            r.salle,
+            r.lieu,
+            r.adresse,
+            r.dateReservation,
+            r.nom,
+            r.telephone
+        ]));
+        dataTable.draw();
+    }
+
+    // === Charger les données ===
+    fetch('/fixed')
+        .then(res => res.json())
+        .then(data => {
+            allData = data;
+
+            // Init DataTable une seule fois
+            dataTable = $('#reservationTable').DataTable({
+                paging: false,
+                searching: true,
+                ordering: true,
+                info: false,
+                lengthChange: false,
+                language: {
+                    url: "https://cdn.datatables.net/plug-ins/1.13.6/i18n/fr-FR.json"
+                },
+                columnDefs: [
+                    { orderable: false, targets: 4 }
+                ]
+    
+                
+            });
+
+            // Construire tableau + chart initiaux
+            buildTable(allData);
+            buildChart(allData);
+        });
+
+    // === Refiltrer à chaque changement de mois ===
+    $("#startMonth, #endMonth").on("change", function () {
+        const filteredData = getFilteredData();
+        buildTable(filteredData);
+        buildChart(filteredData);
+    });
+});
 
 
 
-// document.getElementById("signupForm").addEventListener("submit", async function(event) {
-//     event.preventDefault();
+function openPopup(url) {
+    fetch(url)
+        .then(res => res.text())
+        .then(html => {
+            $('#popupContent').html(html);
+            $('#myModal').show();
+        });
+}
 
-//     const user = {
-//         username: document.getElementById("username").value,
-//         name: document.getElementById("name").value,
-//         email: document.getElementById("email").value,
-//         role: document.getElementById("role").value,  // ex: "Client" ou "ADMIN"
-//         password: document.getElementById("password").value
-//     };
-
-//     try {
-//         const response = await fetch("http://localhost:8080/register", {
-//             method: "POST",
-//             headers: { "Content-Type": "application/json" },
-//             body: JSON.stringify(user)
-//         });
-
-//         if (response.ok) {
-//             // ✅ Inscription réussie → rediriger vers login
-//             window.location.href = "/loginpage";  
-//         } else {
-//             // ❌ Erreur backend → afficher un message
-//             const errorText = await response.text();
-//             alert("Erreur lors de l'inscription: " + errorText);
-//         }
-//     } catch (error) {
-//         console.error("Erreur réseau :", error);
-//         alert("Impossible de contacter le serveur.");
-//     }
-// });
-
-    // if (response.ok) {
-    //     alert("Inscription réussie !");
-    //     window.location.href = "login.html";
-    // } else {
-    //     const error = await response.text();
-    //     alert("Erreur : " + error);
-    // }
-
-
-        //    const form = document.getElementById("signupForm");
-        // const password = document.getElementById("password");
-        // const confirmPassword = document.getElementById("confirmPassword");
-        // const errorMessage = document.getElementById("errorMessage");
-
-        // form.addEventListener("submit", function(event) {
-        //     if (password.value !== confirmPassword.value) {
-        //         event.preventDefault(); // bloque l’envoi du formulaire
-        //         errorMessage.textContent = "⚠️ Les mots de passe ne correspondent pas !";
-        //     }
-        // });
+function closePopup() {
+    $('#myModal').hide();
+}
